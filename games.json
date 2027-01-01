@@ -1,9 +1,10 @@
 {
   "site": {
     "name": "AI Games",
+    "heading": "Five-star AI games",
     "title": "AI Games: The best browser games made with AI",
     "description": "A hand-picked collection of 3D browser games and walkable worlds made with AI. Racing, downhill, sci-fi, pinball and places to explore. No install.",
-    "tagline": "Browser games and 3D worlds made with AI. Click one and play."
+    "tagline": "My hand-picked favourites. Click one and play."
   },
   "categories": [
     {"id": "sci-fi", "name": "Sci-fi", "games": [

@@ -107,7 +107,7 @@ const html = `${head(site.title, `<meta name="description" content="${esc(site.d
 <body>
 <a class="skip" href="#main">Skip to the games</a>
 <header>
-<div class="top"><h1>${esc(site.name)}</h1><p>${esc(site.tagline)}</p></div>
+<div class="top"><h1>${esc(site.heading)}</h1><div class="pick"><svg viewBox="0 0 120 24" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 24})" d="M12 1.5l3.2 6.9 7.5.9-5.5 5.2 1.4 7.4L12 18.2l-6.6 3.7 1.4-7.4L1.3 9.3l7.5-.9z"/>`).join('')}</svg><p>${esc(site.tagline)}</p></div></div>
 <nav aria-label="Categories"><ul>${categories.map(c => `<li><a href="#${c.id}" style="--band:var(--${c.id})">${esc(c.name)}</a></li>`).join('')}</ul></nav>
 </header>
 <main id="main">

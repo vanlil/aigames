@@ -11,7 +11,8 @@ a{color:inherit}
 .skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:1}
 h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;text-wrap:balance}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem var(--gap);padding:clamp(1.25rem,3vw,2.5rem) var(--edge)}
-h1{font-size:clamp(3.5rem,11vw,9rem)}
+h1{font-size:clamp(3.25rem,8.6vw,8rem)}
+.pick svg{display:block;width:clamp(9rem,13vw,12rem);fill:#f2a900;margin-bottom:.6rem}
 .top p{font-size:clamp(1.1rem,1.6vw,1.4rem);max-width:26ch;text-wrap:balance}
 nav ul{display:flex;list-style:none;overflow-x:auto;scrollbar-width:none}
 nav li{flex:1 0 auto}
