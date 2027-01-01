@@ -1,0 +1,130 @@
+// Builds the static site into dist/. No dependencies, needs Node 18 or newer.
+// SITE_URL is set by the GitHub workflow. Locally: node build.mjs
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, readdirSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+
+const { site, categories } = JSON.parse(readFileSync('games.json', 'utf8'));
+const base = (process.env.SITE_URL || 'http://localhost:8000').replace(/^http:\/\/(?!localhost)/, 'https://').replace(/\/+$/, '') + '/';
+const games = categories.flatMap(c => c.games.map(g => ({ ...g, category: c.name })));
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const shortUrl = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const ids = new Set();
+for (const g of games) {
+  if (ids.has(g.id)) throw new Error(`Duplicate id: ${g.id}`);
+  ids.add(g.id);
+  for (const key of ['name', 'genre', 'url', 'alt']) if (!g[key]) throw new Error(`${g.id}: "${key}" is missing`);
+  for (const w of [640, 1280]) if (!existsSync(`src/shots/${g.id}-${w}.webp`)) throw new Error(`Missing src/shots/${g.id}-${w}.webp`);
+}
+
+let updated = new Date().toISOString().slice(0, 10);
+try { updated = execSync('git log -1 --format=%cs', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || updated; } catch {}
+
+const card = (g, first, lead) => {
+  const author = g.author && (g.authorUrl ? `<a href="${esc(g.authorUrl)}" rel="noopener">${esc(g.author)}</a>` : esc(g.author));
+  const sizes = lead ? '(max-width: 60rem) 92vw, 62vw' : '(max-width: 36rem) 92vw, 46vw';
+  return `<li class="game" id="${g.id}">
+<picture><img src="shots/${g.id}-640.webp" srcset="shots/${g.id}-640.webp 640w, shots/${g.id}-1280.webp 1280w" sizes="${sizes}" width="1280" height="720" alt="${esc(g.alt)}"${first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></picture>
+<h3><a href="${esc(g.url)}" rel="noopener">${esc(g.name)}</a></h3>
+<p>${esc(g.genre)}${author ? ` by ${author}` : ''}</p>
+<p class="url">${esc(shortUrl(g.url))}</p>
+</li>`;
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${base}#website`, url: base, name: site.name, description: site.description, inLanguage: 'en' },
+    {
+      '@type': 'CollectionPage', '@id': `${base}#page`, url: base, name: site.title, description: site.description, inLanguage: 'en',
+      isPartOf: { '@id': `${base}#website` }, dateModified: updated,
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${base}og.jpg`, width: 1200, height: 630 },
+      mainEntity: {
+        '@type': 'ItemList', numberOfItems: games.length,
+        itemListElement: games.map((g, i) => ({
+          '@type': 'ListItem', position: i + 1,
+          item: {
+            '@type': ['VideoGame', 'WebApplication'], '@id': `${base}#${g.id}`, name: g.name, url: g.url, description: `${g.alt}.`,
+            image: `${base}shots/${g.id}-1280.webp`, genre: [g.genre, g.category], gamePlatform: 'Web browser',
+            applicationCategory: 'GameApplication', operatingSystem: 'Any',
+            ...(g.author && { author: { '@type': 'Person', name: g.author, ...(g.authorUrl && { url: g.authorUrl }) } }),
+          },
+        })),
+      },
+    },
+  ],
+};
+
+// Assets use relative paths so the site works on any host and port. The 404 page is
+// served for any path, so it needs the absolute path instead.
+const head = (title, extra, root = '') => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${root}style.css">
+${extra}
+</head>`;
+
+const first = categories[0].games[0];
+const html = `${head(site.title, `<meta name="description" content="${esc(site.description)}">
+<link rel="canonical" href="${base}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#37298a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(site.title)}">
+<meta property="og:description" content="${esc(site.description)}">
+<meta property="og:url" content="${base}">
+<meta property="og:image" content="${base}og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Screenshots from the games in the collection">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`)}
+<body>
+<a class="skip" href="#main">Skip to the games</a>
+<header>
+<div class="top"><h1>${esc(site.name)}</h1><p>${esc(site.tagline)}</p></div>
+<nav aria-label="Categories"><ul>${categories.map(c => `<li><a href="#${c.id}" style="--band:var(--${c.id})">${esc(c.name)}</a></li>`).join('')}</ul></nav>
+</header>
+<main id="main">
+${categories.map(c => {
+  const lead = c.games.length % 2 === 1 && c.games.length > 1;
+  return `<section class="band" id="${c.id}" style="--band:var(--${c.id})" aria-labelledby="${c.id}-title">
+<h2 id="${c.id}-title">${esc(c.name)}</h2>
+<ul class="grid${lead ? ' lead' : ''}">
+${c.games.map((g, i) => card(g, g === first, lead && i === 0)).join('\n')}
+</ul>
+</section>`;
+}).join('\n')}
+</main>
+<footer><p>All games, names and screenshots belong to their creators. This page only links to them.</p></footer>
+</body>
+</html>
+`;
+
+mkdirSync('dist', { recursive: true });
+for (const f of readdirSync('dist')) rmSync(`dist/${f}`, { recursive: true, force: true });
+cpSync('src', 'dist', { recursive: true });
+writeFileSync('dist/index.html', html);
+writeFileSync('dist/404.html', `${head('Page not found | ' + site.name, '<meta name="robots" content="noindex">', new URL(base).pathname)}
+<body><main class="lost"><h1>Nothing here</h1><p><a href="${new URL(base).pathname}">Go to the games</a></p></main></body>
+</html>
+`);
+writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${base}sitemap.xml\n`);
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>${base}</loc><lastmod>${updated}</lastmod>
+${games.map(g => `<image:image><image:loc>${base}shots/${g.id}-1280.webp</image:loc></image:image>`).join('\n')}
+</url>
+</urlset>
+`);
+writeFileSync('dist/site.webmanifest', JSON.stringify({ name: site.name, short_name: site.name, start_url: './', display: 'browser', background_color: '#ffffff', theme_color: '#37298a', icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: 'apple-touch-icon.png', sizes: '180x180', type: 'image/png' }] }, null, 2));
+console.log(`Built ${games.length} games for ${base}`);

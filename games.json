@@ -1,0 +1,44 @@
+{
+  "site": {
+    "name": "AI Games",
+    "title": "AI Games: 24 of the best browser games made with AI",
+    "description": "A hand-picked collection of 3D browser games and walkable worlds made with AI. Racing, downhill, sci-fi, pinball and places to explore. No install.",
+    "tagline": "Browser games and 3D worlds made with AI. Click one and play."
+  },
+  "categories": [
+    {"id": "sci-fi", "name": "Sci-fi", "games": [
+      {"id": "kaido-9", "name": "KAIDO//9", "genre": "Anti-gravity racing", "author": "Kian", "authorUrl": "https://x.com/kian_xyz", "url": "https://kaido-9.vercel.app/", "alt": "KAIDO//9 title screen with a battered hover racer at speed on a rainy night highway"},
+      {"id": "suneater", "name": "SUNEATER", "genre": "Hoverbike chase", "author": "EGOIST", "url": "https://suneater.egoist.dev/", "alt": "SUNEATER, a hoverbike racing over desert dunes below a ringed planet"},
+      {"id": "sunbreak", "name": "Sunbreak", "genre": "Flight combat", "author": "Max7", "authorUrl": "https://x.com/max7dev", "url": "https://max7.dev/sunbreak/", "alt": "Sunbreak hangar screen with a white and orange fighter jet on a sea platform at dusk"},
+      {"id": "no-air-hadley-rille", "name": "NO AIR: Hadley Rille", "genre": "Moon exploration", "author": "Max7", "authorUrl": "https://x.com/max7dev", "url": "https://max7.dev/no-air/", "alt": "NO AIR, the view through a helmet of a lunar lander on the grey surface of the Moon"},
+      {"id": "mars-mobility", "name": "Mars Mobility", "genre": "Vehicle simulator", "author": "Martian Labs", "authorUrl": "https://x.com/martianprompts", "url": "https://mobility.martianlabs.cc/", "alt": "Mars Mobility title screen with a relay station and satellite dishes on a dusty Martian plain"}
+    ]},
+    {"id": "downhill", "name": "Downhill", "games": [
+      {"id": "low-sun", "name": "Low Sun", "genre": "Longboarding", "author": "Brandon Galang", "authorUrl": "https://x.com/brandongalang", "url": "https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA", "alt": "Low Sun, a longboarder tucking down a coastal road towards the ocean at sunset"},
+      {"id": "mad-ride", "name": "Mad Ride", "genre": "Longboarding", "author": "Alberto Grande", "authorUrl": "https://x.com/agrande", "url": "https://thebeat.dev/games/madride/", "alt": "Mad Ride, a longboarder rolling down an old street in Madrid at golden hour"},
+      {"id": "ashline", "name": "ASHLINE", "genre": "Volcano boarding", "author": "wood", "authorUrl": "https://x.com/woodxbt", "url": "https://www.woodxbt.xyz/volcano", "alt": "ASHLINE, a rider in an orange suit carving down the ash slope of a volcano"},
+      {"id": "ridgeline-mtb", "name": "Ridgeline MTB", "genre": "Mountain biking", "author": "Djordje Petrovic", "url": "https://ridgeline-mtb.vercel.app/", "alt": "Ridgeline MTB trail menu in front of a narrow red rock ridge in a misty canyon"},
+      {"id": "windline", "name": "Windline", "genre": "Snowboarding", "author": "Manx Lab", "authorUrl": "https://x.com/manxlab", "url": "https://manxlab.com/games/windline/", "alt": "Windline, a snowboarder in an orange jacket at the top of a wide run between snowy peaks"},
+      {"id": "treeline-downhill", "name": "Treeline Downhill", "genre": "Mountain biking", "author": "LCH Games", "authorUrl": "https://lch-games.itch.io/", "url": "https://lch-games.itch.io/treeline-downhill", "alt": "Treeline Downhill, a mountain biker jumping above a sea of clouds as spectators cheer"},
+      {"id": "fall-line", "name": "FALL LINE", "genre": "Mountain biking", "author": "YorgLas", "url": "https://meshy.land/games/fall-line", "alt": "FALL LINE, first-person view over the handlebars on a misty forest trail"}
+    ]},
+    {"id": "pinball-arcade", "name": "Pinball and arcade", "games": [
+      {"id": "last-invention-pinball", "name": "Last Invention Pinball", "genre": "Pinball", "author": "Marco", "authorUrl": "https://www.spawn.co/@aianddesign", "url": "https://www.spawn.co/@aianddesign/last-invention-pinball", "alt": "Last Invention Pinball, a 3D table full of ramps, wire rails and a spinning gyroscope"},
+      {"id": "lethal-weapon-3-pinball", "name": "Lethal Weapon 3 Pinball", "genre": "Pinball", "author": "Marco", "authorUrl": "https://www.spawn.co/@aianddesign", "url": "https://www.spawn.co/@aianddesign/lethal-weapon-3-pinball", "alt": "Lethal Weapon 3 Pinball, the playfield seen from the flippers"},
+      {"id": "sol-chaser-pinball", "name": "Sol Chaser Pinball", "genre": "Pinball", "author": "Marco", "authorUrl": "https://www.spawn.co/@aianddesign", "url": "https://www.spawn.co/@aianddesign/sol-chaser-pinball", "alt": "Sol Chaser Pinball, a sunset-coloured table with a sports car painted on the playfield"},
+      {"id": "lost-marbles-2", "name": "Lost Marbles 2", "genre": "Marble racing", "author": "meticulai", "url": "https://opengame.io/g/zunpkg3h46", "alt": "Lost Marbles 2 menu above an icy marble track under northern lights"}
+    ]},
+    {"id": "racing", "name": "Racing and riding", "games": [
+      {"id": "strada-passo-sera", "name": "Strada Passo Sera", "genre": "Alpine driving", "author": "Leon Lin", "authorUrl": "https://x.com/LexnLin", "url": "https://strada-passo-sera.lexn8.chatgpt.site/", "alt": "Strada Passo Sera, a silver sports car on a wet mountain road beside an alpine lake"},
+      {"id": "rain-stage-viii", "name": "Rain Stage VIII", "genre": "Motorcycle rally", "author": "Dhruv Saroha", "authorUrl": "https://x.com/dhruvvsaroha", "url": "https://rain.dhruvsaroha.space/", "alt": "Rain Stage VIII, the view from a rally motorcycle at the start line of a muddy forest stage"},
+      {"id": "afterapex", "name": "AfterApex", "genre": "Formula racing", "url": "https://afterapex.io/", "alt": "AfterApex, a red and black formula car in a dark showroom"},
+      {"id": "alleycat-nyc", "name": "Alleycat NYC", "genre": "Bike messenger race", "author": "Andrew Michael", "url": "https://alleycat.andrewmichael.net/", "alt": "Alleycat NYC, riding a bike through Manhattan traffic towards the Empire State Building"},
+      {"id": "bike-nyc", "name": "Bike NYC", "genre": "Open-world cycling", "author": "Anmol Tukrel", "authorUrl": "https://x.com/anmoltukrel", "url": "https://bikenyc.netlify.app/", "alt": "Bike NYC, cycling down Perry Street in the West Village in autumn"}
+    ]},
+    {"id": "places", "name": "Places to walk", "games": [
+      {"id": "the-last-residence", "name": "The Last Residence", "genre": "Walkable interior", "author": "Kensei", "authorUrl": "https://x.com/0xKense1", "url": "https://the-last-residence.pages.dev/", "alt": "The Last Residence, a golden art deco lobby with tall columns and a fallen chandelier"},
+      {"id": "rms-titanic", "name": "RMS Titanic: A Shipboard Walk", "genre": "Walkable ship", "author": "ybbster", "authorUrl": "https://www.reddit.com/user/ybbster", "url": "https://www.discoverthetitanic.com/", "alt": "RMS Titanic, the sunny boat deck with two of the ship's funnels and the open sea"},
+      {"id": "open-house", "name": "Open House", "genre": "House tour", "url": "https://tour.sozosozo.com/", "alt": "Open House, a bright living room with beige sofas, a dark fireplace and large windows"}
+    ]}
+  ]
+}
