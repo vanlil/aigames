@@ -3,7 +3,7 @@
     "name": "AI Games",
     "heading": "Five-star AI games",
     "title": "AI Games: The best browser games made with AI",
-    "description": "A hand-picked collection of 3D browser games and walkable worlds made with AI. Racing, downhill, sci-fi, pinball and places to explore. No install.",
+    "description": "A hand-picked collection of 3D browser games and walkable worlds made with AI. Racing, surfing, flying, sci-fi, pinball and places to explore. No install.",
     "tagline": "My hand-picked favourites. Click one and play."
   },
   "categories": [
@@ -37,6 +37,15 @@
       {"id": "afterapex", "name": "AfterApex", "genre": "Formula racing", "url": "https://afterapex.io/", "alt": "AfterApex, a red and black formula car in a dark showroom"},
       {"id": "alleycat-nyc", "name": "Alleycat NYC", "genre": "Bike messenger race", "author": "Andrew Michael", "url": "https://alleycat.andrewmichael.net/", "alt": "Alleycat NYC, riding a bike through Manhattan traffic towards the Empire State Building"},
       {"id": "bike-nyc", "name": "Bike NYC", "genre": "Open-world cycling", "author": "Anmol Tukrel", "authorUrl": "https://x.com/anmoltukrel", "url": "https://bikenyc.netlify.app/", "alt": "Bike NYC, cycling down Perry Street in the West Village in autumn"}
+    ]},
+    {"id": "surf-sky", "name": "Surf and sky", "games": [
+      {"id": "second-reef", "name": "Second Reef", "genre": "Surfing", "author": "Dominik Sobe", "authorUrl": "https://x.com/sobedominik", "url": "https://secondreef.surf/", "alt": "Second Reef, the view from a surfboard inside a green barrel wave with an island ahead"},
+      {"id": "no-chute", "name": "NO CHUTE", "genre": "Wingsuit diving", "author": "wood", "authorUrl": "https://x.com/woodxbt", "url": "https://www.woodxbt.xyz/nochute", "alt": "NO CHUTE, a wingsuit diver above the clouds reaching for a falling red parachute pack"},
+      {"id": "blue-hour", "name": "BLUE HOUR", "genre": "Jetpack flying", "author": "Rez", "authorUrl": "https://x.com/RezAIT00", "url": "https://rezait00.github.io/blue-hour/", "alt": "BLUE HOUR, a courier with a jetpack on a wet cobbled street in New York at dusk"}
+    ]},
+    {"id": "smash", "name": "Smash things", "games": [
+      {"id": "shatterhog", "name": "Shatterhog", "genre": "Slingshot game", "author": "Jeremy", "authorUrl": "https://x.com/Jeremybtc", "url": "https://shatterhog.com/", "alt": "Shatterhog, a hedgehog sitting in a slingshot in a sunny cottage garden"},
+      {"id": "blastyard", "name": "BLASTYARD", "genre": "Demolition puzzle", "author": "Sebastian Parra", "url": "https://sebastianparracom.github.io/blastyard/", "alt": "BLASTYARD, an empty concrete building on a demolition site with a crane behind it"}
     ]},
     {"id": "places", "name": "Places to walk", "games": [
       {"id": "the-last-residence", "name": "The Last Residence", "genre": "Walkable interior", "author": "Kensei", "authorUrl": "https://x.com/0xKense1", "url": "https://the-last-residence.pages.dev/", "alt": "The Last Residence, a golden art deco lobby with tall columns and a fallen chandelier"},

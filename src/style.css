@@ -2,7 +2,7 @@
 @font-face{font-family:"Fira Sans";font-weight:400;src:url(fonts/fira-sans-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Fira Sans";font-weight:600;src:url(fonts/fira-sans-600.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--sci-fi:#37298a;--downhill:#0a5463;--pinball-arcade:#96175a;--racing:#a82318;--places:#1d5c3c;--ink:#17123a;--edge:clamp(1rem,4vw,4rem);--gap:clamp(1.25rem,2.4vw,2.5rem)}
+:root{--sci-fi:#37298a;--downhill:#0a5463;--pinball-arcade:#96175a;--racing:#a82318;--surf-sky:#14508c;--smash:#8a4209;--places:#1d5c3c;--ink:#17123a;--edge:clamp(1rem,4vw,4rem);--gap:clamp(1.25rem,2.4vw,2.5rem)}
 html{scroll-behavior:smooth;scroll-padding-top:3.25rem;-webkit-text-size-adjust:100%}
 body{font:400 1rem/1.4 "Fira Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
 a{color:inherit}
