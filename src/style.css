@@ -17,7 +17,22 @@ h1{font-size:min(8vw,clamp(2.6rem,3.8vw,4.5rem))}
 .repo{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.3rem;background:var(--ink);color:#fff;font-size:1.125rem;font-weight:600;text-decoration:none;white-space:nowrap}
 .repo svg{width:1.6rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .repo:hover{background:var(--sci-fi)}
-@media(min-width:48rem){.top{align-items:center}.pick{order:1;flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}.pick svg{margin:0}.top .pick p{max-width:none}}
+@media(min-width:56rem){.top{align-items:center}.pick{order:1;flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}.pick svg{margin:0}.top .pick p{max-width:none}}
+.slices{display:none}
+@media(min-width:64rem){
+  header{display:flex;overflow:hidden}
+  .top{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.9rem 2rem;padding-right:0}
+  h1{grid-column:1/-1;white-space:nowrap}
+  .pick{order:0;flex-wrap:nowrap}
+  .pick svg{width:9rem;flex:none}
+  .top .pick p{font-size:1.1rem;max-width:28ch}
+  .repo{justify-self:start;padding:.55rem .95rem;font-size:1rem}
+  .repo svg{width:1.3rem}
+  .slices{flex:none;width:calc(50vw - 18rem);display:flex;gap:6px;margin:0 -3.5rem 0 auto;transform:skewX(-16deg)}
+  .slices i{flex:1;transition:flex-grow .5s}
+  .slices i:hover{flex-grow:2.4}
+}
+@media(min-width:80rem){.top .pick p{max-width:none}}
 nav{position:sticky;top:0;z-index:2}
 nav ul{display:flex;list-style:none;overflow-x:auto;scrollbar-width:none}
 nav li{flex:1 0 auto}
@@ -64,7 +79,7 @@ footer a{text-underline-offset:.2em}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .game img,.game picture::after{transition:none}
+  .game img,.game picture::after,.slices i{transition:none}
   .game.game:hover:not(:has(p a:hover)) img{transform:none}
 }
 @media print{nav{display:none}}

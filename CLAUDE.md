@@ -21,4 +21,6 @@ Don't put the number of games in the page title.
 
 ## Layout
 
+The slanted pictures in the header (desktop only) are set in `slices` in `games.json`: game id, zoom in percent of the header height, and the visible part (x, y in percent). Pick parts without text. If a game is removed, replace its slice too.
+
 `layout()` in `build.mjs` picks the card sizes so that every row is full. In most categories with five or more games the first one is shown larger, so put the strongest game first. New categories also need a colour variable in `src/style.css` (`--<category id>`, white text must stay readable on it).

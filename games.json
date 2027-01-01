@@ -5,7 +5,13 @@
     "title": "AI Games: The best browser games made with AI",
     "description": "A hand-picked collection of 3D browser games and walkable worlds made with AI. Racing, surfing, flying, sci-fi, pinball and places to explore. No install.",
     "tagline": "My hand-picked favourites. Click one and play.",
-    "repo": "https://github.com/vanlil/aigames"
+    "repo": "https://github.com/vanlil/aigames",
+    "slices": [
+      {"id": "kaido-9", "zoom": 150, "x": 88, "y": 50},
+      {"id": "grand-detour", "zoom": 190, "x": 92, "y": 78},
+      {"id": "second-reef", "zoom": 170, "x": 62, "y": 30},
+      {"id": "no-chute", "zoom": 170, "x": 84, "y": 62}
+    ]
   },
   "categories": [
     {"id": "sci-fi", "name": "Sci-fi", "games": [

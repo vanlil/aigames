@@ -2,7 +2,7 @@
 
 **▶ [vanlil.github.io/aigames](https://vanlil.github.io/aigames/)**
 
-[![The AI Games website: five-star AI browser games, hand-picked favourites](screenshot.jpg)](https://vanlil.github.io/aigames/)
+[![The AI Games website: five-star AI browser games, hand-picked favourites](docs/ai-games-website.jpg)](https://vanlil.github.io/aigames/)
 
 Hand-picked browser games and 3D worlds made with AI.
 
