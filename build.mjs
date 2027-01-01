@@ -107,7 +107,7 @@ const html = `${head(site.title, `<meta name="description" content="${esc(site.d
 <body>
 <a class="skip" href="#main">Skip to the games</a>
 <header>
-<div class="top"><h1>${esc(site.heading)}</h1><div class="pick"><svg viewBox="0 0 120 24" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 24})" d="M12 1.5l3.2 6.9 7.5.9-5.5 5.2 1.4 7.4L12 18.2l-6.6 3.7 1.4-7.4L1.3 9.3l7.5-.9z"/>`).join('')}</svg><p>${esc(site.tagline)}</p></div></div>
+<div class="top"><h1>${esc(site.heading)}</h1><div class="pick"><svg viewBox="0 0 120 24" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 24})" d="M12 1.5l3.2 6.9 7.5.9-5.5 5.2 1.4 7.4L12 18.2l-6.6 3.7 1.4-7.4L1.3 9.3l7.5-.9z"/>`).join('')}</svg><p>${esc(site.tagline)}</p></div><a class="repo" href="${esc(site.repo)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8v8M17 10c0 4-10 2-10 6"/><circle cx="7" cy="5" r="2.7"/><circle cx="7" cy="19" r="2.7"/><circle cx="17" cy="7" r="2.7"/></svg>View on GitHub</a></div>
 </header>
 <nav aria-label="Categories"><ul>${categories.map(c => `<li><a href="#${c.id}" style="--band:var(--${c.id})">${esc(c.name)}</a></li>`).join('')}</ul></nav>
 <main id="main">
@@ -123,7 +123,7 @@ ${c.games.map((g, i) => card(g, g === first, lead && i === 0)).join('\n')}
 </section>`;
 }).join('\n')}
 </main>
-<footer><p>All games, names and screenshots belong to their creators. This page only links to them.</p></footer>
+<footer><p>All games, names and screenshots belong to their creators. This page only links to them.</p><p><a href="${esc(site.repo)}" target="_blank" rel="noopener">View on GitHub</a></p></footer>
 </body>
 </html>
 `;

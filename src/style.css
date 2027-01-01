@@ -11,9 +11,13 @@ a{color:inherit}
 .skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:3}
 h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;text-wrap:balance}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem var(--gap);padding:clamp(1.25rem,3vw,2.5rem) var(--edge)}
-h1{font-size:clamp(3.25rem,5.9vw,8rem)}
+h1{font-size:min(8vw,clamp(2.6rem,3.8vw,4.5rem))}
 .pick svg{display:block;width:clamp(9rem,13vw,12rem);fill:#f2a900;margin-bottom:.6rem}
 .top p{font-size:clamp(1.1rem,1.6vw,1.4rem);max-width:26ch;text-wrap:balance}
+.repo{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.3rem;background:var(--ink);color:#fff;font-size:1.125rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.repo svg{width:1.6rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.repo:hover{background:var(--sci-fi)}
+@media(min-width:48rem){.top{align-items:center}.pick{order:1;flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}.pick svg{margin:0}.top .pick p{max-width:none}}
 nav{position:sticky;top:0;z-index:2}
 nav ul{display:flex;list-style:none;overflow-x:auto;scrollbar-width:none}
 nav li{flex:1 0 auto}
@@ -21,7 +25,7 @@ nav a{display:block;padding:.95rem var(--gap);color:#fff;background:var(--band);
 nav a:hover{text-decoration:underline;text-underline-offset:.25em}
 nav a:focus-visible{outline-offset:-6px}
 .band{background:var(--band);color:#fff;padding:clamp(2.5rem,5vw,5rem) var(--edge)}
-.band h2{font-size:clamp(2.25rem,5vw,4.5rem);margin-bottom:var(--gap)}
+.band h2{font-size:clamp(1.75rem,3.2vw,3.75rem);margin-bottom:var(--gap)}
 .grid{display:grid;gap:var(--gap);grid-template-columns:repeat(6,1fr);list-style:none}
 .game{display:flex;flex-direction:column;grid-column:span 3;position:relative;min-width:0}
 .lead .game:nth-child(1){grid-column:span 4;grid-row:span 2}
@@ -41,8 +45,8 @@ nav a:focus-visible{outline-offset:-6px}
 .game:has(h3 a:focus-visible){outline:3px solid #fff;outline-offset:6px}
 .game p a{position:relative;z-index:1;text-underline-offset:.2em}
 .url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85}
-footer{padding:2rem var(--edge)}
-footer p{max-width:60ch}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem var(--gap);padding:2rem var(--edge)}
+footer a{text-underline-offset:.2em}
 .lost{min-height:100vh;display:grid;place-content:center;gap:1.5rem;padding:var(--edge)}
 /* The author link has its own target, so it does not trigger the play button */
 @media (hover:hover){
