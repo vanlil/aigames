@@ -18,6 +18,22 @@ for (const g of games) {
   for (const w of [640, 1280]) if (!existsSync(`src/shots/${g.id}-${w}.webp`)) throw new Error(`Missing src/shots/${g.id}-${w}.webp`);
 }
 
+// Every build checks that the games are still there. Only a 404 or 410 stops it.
+// Some sites block scripts or are slow, that is just a warning.
+const dead = [];
+await Promise.all(games.map(async g => {
+  try {
+    const r = await fetch(g.url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20000) });
+    await r.body?.cancel();
+    if (r.status === 404 || r.status === 410) dead.push(`${g.name}: ${r.status} ${g.url}`);
+    else if (!r.ok) console.warn(`Could not verify ${g.name} (${r.status}) ${g.url}`);
+  } catch { console.warn(`Could not reach ${g.name} ${g.url}`); }
+}));
+if (dead.length) {
+  console.error(`No longer online, fix or remove in games.json:\n${dead.join('\n')}`);
+  process.exit(1);
+}
+
 let updated = new Date().toISOString().slice(0, 10);
 try { updated = execSync('git log -1 --format=%cs', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || updated; } catch {}
 
@@ -96,10 +112,12 @@ const html = `${head(site.title, `<meta name="description" content="${esc(site.d
 </header>
 <main id="main">
 ${categories.map(c => {
-  const lead = c.games.length % 2 === 1 && c.games.length > 1;
+  const n = c.games.length;
+  const lead = n === 3 || n > 4;
+  const three = lead && n % 2 === 0; // last row holds three games
   return `<section class="band" id="${c.id}" style="--band:var(--${c.id})" aria-labelledby="${c.id}-title">
 <h2 id="${c.id}-title">${esc(c.name)}</h2>
-<ul class="grid${lead ? ' lead' : ''}">
+<ul class="grid${lead ? ' lead' : ''}${three ? ' three' : ''}">
 ${c.games.map((g, i) => card(g, g === first, lead && i === 0)).join('\n')}
 </ul>
 </section>`;

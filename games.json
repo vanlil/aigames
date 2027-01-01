@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "AI Games",
-    "title": "AI Games: 24 of the best browser games made with AI",
+    "title": "AI Games: The best browser games made with AI",
     "description": "A hand-picked collection of 3D browser games and walkable worlds made with AI. Racing, downhill, sci-fi, pinball and places to explore. No install.",
     "tagline": "Browser games and 3D worlds made with AI. Click one and play."
   },
@@ -17,7 +17,8 @@
       {"id": "low-sun", "name": "Low Sun", "genre": "Longboarding", "author": "Brandon Galang", "authorUrl": "https://x.com/brandongalang", "url": "https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA", "alt": "Low Sun, a longboarder tucking down a coastal road towards the ocean at sunset"},
       {"id": "mad-ride", "name": "Mad Ride", "genre": "Longboarding", "author": "Alberto Grande", "authorUrl": "https://x.com/agrande", "url": "https://thebeat.dev/games/madride/", "alt": "Mad Ride, a longboarder rolling down an old street in Madrid at golden hour"},
       {"id": "ashline", "name": "ASHLINE", "genre": "Volcano boarding", "author": "wood", "authorUrl": "https://x.com/woodxbt", "url": "https://www.woodxbt.xyz/volcano", "alt": "ASHLINE, a rider in an orange suit carving down the ash slope of a volcano"},
-      {"id": "ridgeline-mtb", "name": "Ridgeline MTB", "genre": "Mountain biking", "author": "Djordje Petrovic", "url": "https://ridgeline-mtb.vercel.app/", "alt": "Ridgeline MTB trail menu in front of a narrow red rock ridge in a misty canyon"},
+      {"id": "down-the-wall", "name": "Down the Wall", "genre": "Mountain biking", "author": "anstap", "authorUrl": "https://x.com/anstapnever", "url": "https://anstap-ride.pages.dev/", "alt": "Down the Wall, a mountain biker at the top of the Great Wall of China at sunrise"},
+      {"id": "ridgeline-mtb", "name": "Ridgeline MTB", "genre": "Mountain biking", "author": "Djordje Petrovic", "url": "https://ridgeline-mtb.com/", "alt": "Ridgeline MTB trail menu in front of a narrow red rock ridge in a misty canyon"},
       {"id": "windline", "name": "Windline", "genre": "Snowboarding", "author": "Manx Lab", "authorUrl": "https://x.com/manxlab", "url": "https://manxlab.com/games/windline/", "alt": "Windline, a snowboarder in an orange jacket at the top of a wide run between snowy peaks"},
       {"id": "treeline-downhill", "name": "Treeline Downhill", "genre": "Mountain biking", "author": "LCH Games", "authorUrl": "https://lch-games.itch.io/", "url": "https://lch-games.itch.io/treeline-downhill", "alt": "Treeline Downhill, a mountain biker jumping above a sea of clouds as spectators cheer"},
       {"id": "fall-line", "name": "FALL LINE", "genre": "Mountain biking", "author": "YorgLas", "url": "https://meshy.land/games/fall-line", "alt": "FALL LINE, first-person view over the handlebars on a misty forest trail"}
@@ -29,6 +30,7 @@
       {"id": "lost-marbles-2", "name": "Lost Marbles 2", "genre": "Marble racing", "author": "meticulai", "url": "https://opengame.io/g/zunpkg3h46", "alt": "Lost Marbles 2 menu above an icy marble track under northern lights"}
     ]},
     {"id": "racing", "name": "Racing and riding", "games": [
+      {"id": "grand-detour", "name": "Grand Detour", "genre": "Arcade racing", "author": "Netto Farah", "authorUrl": "https://x.com/nettofarah", "url": "https://grand-detour.vercel.app/", "alt": "Grand Detour, a red sports car in front of granite peaks and a Brazilian beach city"},
       {"id": "strada-passo-sera", "name": "Strada Passo Sera", "genre": "Alpine driving", "author": "Leon Lin", "authorUrl": "https://x.com/LexnLin", "url": "https://strada-passo-sera.lexn8.chatgpt.site/", "alt": "Strada Passo Sera, a silver sports car on a wet mountain road beside an alpine lake"},
       {"id": "rain-stage-viii", "name": "Rain Stage VIII", "genre": "Motorcycle rally", "author": "Dhruv Saroha", "authorUrl": "https://x.com/dhruvvsaroha", "url": "https://rain.dhruvsaroha.space/", "alt": "Rain Stage VIII, the view from a rally motorcycle at the start line of a muddy forest stage"},
       {"id": "afterapex", "name": "AfterApex", "genre": "Formula racing", "url": "https://afterapex.io/", "alt": "AfterApex, a red and black formula car in a dark showroom"},

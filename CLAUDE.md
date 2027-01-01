@@ -11,6 +11,14 @@ Static, English-language page that links to favourite AI-made browser games. Pub
 
 1. Add an entry to a category in `games.json`. Required: `id`, `name`, `genre`, `url`, `alt`. Optional: `author`, `authorUrl`. Leave the author out if it is unknown, never guess. Link to the creator's own page, not to a portal.
 2. Save a real 16:9 in-game screenshot twice: `src/shots/<id>-1280.webp` (1280x720) and `src/shots/<id>-640.webp` (640x360).
-3. Update the number of games in `site.title`, then build. The build fails if something is missing.
+3. Build. It fails if something is missing.
 
-In a category with an odd number of games the first one is shown large. New categories also need a colour variable in `src/style.css` (`--<category id>`, white text must stay readable on it).
+## On every update
+
+Make sure all listed games are still online. `node build.mjs` requests each URL and stops on a 404 or 410. Not getting a 404 is enough, the games don't need to be run. If one is gone, look for its new address, otherwise ask before removing it. Warnings (blocked or slow sites) don't stop the build.
+
+Don't put the number of games in the page title.
+
+## Layout
+
+In a category with three, or five and more games the first one is shown large. New categories also need a colour variable in `src/style.css` (`--<category id>`, white text must stay readable on it).

@@ -24,6 +24,7 @@ nav a:focus-visible{outline-offset:-6px}
 .game{display:flex;flex-direction:column;grid-column:span 3;position:relative;min-width:0}
 .lead .game:nth-child(1){grid-column:span 4;grid-row:span 2}
 .lead .game:nth-child(2),.lead .game:nth-child(3){grid-column:span 2}
+.three .game:nth-last-child(-n+3){grid-column:span 2}
 .game picture,.game img{display:block;width:100%}
 .game picture{flex:1}
 .game img{height:100%;aspect-ratio:16/9;object-fit:cover;object-position:left;background:rgb(0 0 0/.25)}
@@ -41,7 +42,7 @@ footer p{max-width:60ch}
 .lost{min-height:100vh;display:grid;place-content:center;gap:1.5rem;padding:var(--edge)}
 @media (max-width:60rem){
   .lead .game:nth-child(n){grid-column:span 3}
-  .lead .game:nth-child(1){grid-column:1/-1;grid-row:auto}
+  .lead .game:nth-child(1),.three .game:last-child{grid-column:1/-1;grid-row:auto}
 }
 @media (max-width:36rem){.grid .game.game.game{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
