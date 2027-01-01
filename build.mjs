@@ -2,12 +2,15 @@
 // SITE_URL is set by the GitHub workflow. Locally: node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const { site, categories } = JSON.parse(readFileSync('games.json', 'utf8'));
 const base = (process.env.SITE_URL || 'http://localhost:8000').replace(/^http:\/\/(?!localhost)/, 'https://').replace(/\/+$/, '') + '/';
 const games = categories.flatMap(c => c.games.map(g => ({ ...g, category: c.name })));
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Adds a version to the address, so browsers load a changed file at once instead of using their cached copy.
+const asset = f => `${f}?v=${createHash('sha256').update(readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
 const shortUrl = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 const ids = new Set();
@@ -53,7 +56,7 @@ const card = (g, first, size) => {
   const author = g.author && (g.authorUrl ? `<a href="${esc(g.authorUrl)}" rel="noopener">${esc(g.author)}</a>` : esc(g.author));
   const sizes = `(max-width: 40rem) 92vw, ${{ lead: 46, third: 30, quarter: 23 }[size]}vw`;
   return `<li class="game ${size}" id="${g.id}">
-<picture><img src="shots/${g.id}-640.webp" srcset="shots/${g.id}-640.webp 640w, shots/${g.id}-1280.webp 1280w" sizes="${sizes}" width="1280" height="720" alt="${esc(g.alt)}"${first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></picture>
+<picture><img src="${asset(`shots/${g.id}-640.webp`)}" srcset="${asset(`shots/${g.id}-640.webp`)} 640w, ${asset(`shots/${g.id}-1280.webp`)} 1280w" sizes="${sizes}" width="1280" height="720" alt="${esc(g.alt)}"${first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></picture>
 <h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>
 <p>${esc(g.genre)}${author ? ` by ${author}` : ''}</p>
 <p class="url">${esc(shortUrl(g.url))}</p>
@@ -93,7 +96,7 @@ const head = (title, extra, root = '') => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${root}style.css">
+<link rel="stylesheet" href="${root}${asset('style.css')}">
 ${extra}
 </head>`;
 
@@ -120,7 +123,7 @@ const html = `${head(site.title, `<meta name="description" content="${esc(site.d
 <a class="skip" href="#main">Skip to the games</a>
 <header>
 <div class="top"><h1>${esc(site.heading)}</h1><div class="pick"><svg viewBox="0 0 120 24" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 24})" d="M12 1.5l3.2 6.9 7.5.9-5.5 5.2 1.4 7.4L12 18.2l-6.6 3.7 1.4-7.4L1.3 9.3l7.5-.9z"/>`).join('')}</svg><p>${esc(site.tagline)}</p></div><a class="repo" href="${esc(site.repo)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8v8M17 10c0 4-10 2-10 6"/><circle cx="7" cy="5" r="2.7"/><circle cx="7" cy="19" r="2.7"/><circle cx="17" cy="7" r="2.7"/></svg>View on GitHub</a></div>
-<div class="slices" aria-hidden="true">${site.slices.map(s => `<i style="background:url(shots/${s.id}-1280.webp) ${s.x}% ${s.y}%/auto ${s.zoom}% no-repeat"></i>`).join('')}</div>
+<div class="slices" aria-hidden="true">${site.slices.map(s => `<i style="background:url(${asset(`shots/${s.id}-1280.webp`)}) ${s.x}% ${s.y}%/auto ${s.zoom}% no-repeat"></i>`).join('')}</div>
 </header>
 <nav aria-label="Categories"><ul>${categories.map(c => `<li><a href="#${c.id}" style="--band:var(--${c.id})">${esc(c.name)}</a></li>`).join('')}</ul></nav>
 <main id="main">
