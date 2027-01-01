@@ -16,6 +16,7 @@
   "categories": [
     {"id": "sci-fi", "name": "Sci-fi", "games": [
       {"id": "kaido-9", "name": "KAIDO//9", "genre": "Anti-gravity racing", "author": "Kian", "authorUrl": "https://x.com/kian_xyz", "url": "https://kaido-9.vercel.app/", "alt": "KAIDO//9 title screen with a battered hover racer at speed on a rainy night highway"},
+      {"id": "parallax", "name": "Parallax", "genre": "Rooftop parkour", "author": "Danny Limanseta", "authorUrl": "https://x.com/DannyLimanseta", "url": "https://parallax.dannylimanseta.com/", "alt": "Parallax, a ruined rooftop below a city that folds over and hangs upside down"},
       {"id": "suneater", "name": "SUNEATER", "genre": "Hoverbike chase", "author": "EGOIST", "url": "https://suneater.egoist.dev/", "alt": "SUNEATER, a hoverbike racing over desert dunes below a ringed planet"},
       {"id": "sunbreak", "name": "Sunbreak", "genre": "Flight combat", "author": "Max7", "authorUrl": "https://x.com/max7dev", "url": "https://max7.dev/sunbreak/", "alt": "Sunbreak hangar screen with a white and orange fighter jet on a sea platform at dusk"},
       {"id": "no-air-hadley-rille", "name": "NO AIR: Hadley Rille", "genre": "Moon exploration", "author": "Max7", "authorUrl": "https://x.com/max7dev", "url": "https://max7.dev/no-air/", "alt": "NO AIR, the view through a helmet of a lunar lander on the grey surface of the Moon"},
