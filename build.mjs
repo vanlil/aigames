@@ -42,7 +42,7 @@ const card = (g, first, lead) => {
   const sizes = lead ? '(max-width: 60rem) 92vw, 62vw' : '(max-width: 36rem) 92vw, 46vw';
   return `<li class="game" id="${g.id}">
 <picture><img src="shots/${g.id}-640.webp" srcset="shots/${g.id}-640.webp 640w, shots/${g.id}-1280.webp 1280w" sizes="${sizes}" width="1280" height="720" alt="${esc(g.alt)}"${first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></picture>
-<h3><a href="${esc(g.url)}" rel="noopener">${esc(g.name)}</a></h3>
+<h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>
 <p>${esc(g.genre)}${author ? ` by ${author}` : ''}</p>
 <p class="url">${esc(shortUrl(g.url))}</p>
 </li>`;
