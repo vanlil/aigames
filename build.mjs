@@ -37,10 +37,20 @@ if (dead.length) {
 let updated = new Date().toISOString().slice(0, 10);
 try { updated = execSync('git log -1 --format=%cs', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || updated; } catch {}
 
-const card = (g, first, lead) => {
+// Fills every row: one larger game with four small ones beside it, then rows of three or four.
+const layout = n => {
+  const rows = m => {
+    const threes = (4 - m % 4) % 4, fours = (m - 3 * threes) / 4;
+    return fours < 0 ? null : [...Array(3 * threes).fill('third'), ...Array(4 * fours).fill('quarter')];
+  };
+  const rest = n >= 5 && rows(n - 5);
+  return rest ? ['lead', ...Array(4).fill('quarter'), ...rest] : rows(n) || Array(n).fill('third');
+};
+
+const card = (g, first, size) => {
   const author = g.author && (g.authorUrl ? `<a href="${esc(g.authorUrl)}" rel="noopener">${esc(g.author)}</a>` : esc(g.author));
-  const sizes = lead ? '(max-width: 60rem) 92vw, 62vw' : '(max-width: 36rem) 92vw, 46vw';
-  return `<li class="game" id="${g.id}">
+  const sizes = `(max-width: 40rem) 92vw, ${{ lead: 46, third: 30, quarter: 23 }[size]}vw`;
+  return `<li class="game ${size}" id="${g.id}">
 <picture><img src="shots/${g.id}-640.webp" srcset="shots/${g.id}-640.webp 640w, shots/${g.id}-1280.webp 1280w" sizes="${sizes}" width="1280" height="720" alt="${esc(g.alt)}"${first ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></picture>
 <h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>
 <p>${esc(g.genre)}${author ? ` by ${author}` : ''}</p>
@@ -112,13 +122,11 @@ const html = `${head(site.title, `<meta name="description" content="${esc(site.d
 <nav aria-label="Categories"><ul>${categories.map(c => `<li><a href="#${c.id}" style="--band:var(--${c.id})">${esc(c.name)}</a></li>`).join('')}</ul></nav>
 <main id="main">
 ${categories.map(c => {
-  const n = c.games.length;
-  const lead = n === 3 || n > 4;
-  const three = lead && n % 2 === 0; // last row holds three games
+  const sizes = layout(c.games.length);
   return `<section class="band" id="${c.id}" style="--band:var(--${c.id})" aria-labelledby="${c.id}-title">
 <h2 id="${c.id}-title">${esc(c.name)}</h2>
-<ul class="grid${lead ? ' lead' : ''}${three ? ' three' : ''}">
-${c.games.map((g, i) => card(g, g === first, lead && i === 0)).join('\n')}
+<ul class="grid">
+${c.games.map((g, i) => card(g, g === first, sizes[i])).join('\n')}
 </ul>
 </section>`;
 }).join('\n')}

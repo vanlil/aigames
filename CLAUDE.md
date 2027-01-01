@@ -21,4 +21,4 @@ Don't put the number of games in the page title.
 
 ## Layout
 
-In a category with three, or five and more games the first one is shown large. New categories also need a colour variable in `src/style.css` (`--<category id>`, white text must stay readable on it).
+`layout()` in `build.mjs` picks the card sizes so that every row is full. In most categories with five or more games the first one is shown larger, so put the strongest game first. New categories also need a colour variable in `src/style.css` (`--<category id>`, white text must stay readable on it).

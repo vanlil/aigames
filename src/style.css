@@ -24,20 +24,21 @@ nav li{flex:1 0 auto}
 nav a{display:block;padding:.95rem var(--gap);color:#fff;background:var(--band);font-weight:600;text-decoration:none;text-align:center;white-space:nowrap}
 nav a:hover{text-decoration:underline;text-underline-offset:.25em}
 nav a:focus-visible{outline-offset:-6px}
-.band{background:var(--band);color:#fff;padding:clamp(2.5rem,5vw,5rem) var(--edge)}
-.band h2{font-size:clamp(1.75rem,3.2vw,3.75rem);margin-bottom:var(--gap)}
-.grid{display:grid;gap:var(--gap);grid-template-columns:repeat(6,1fr);list-style:none}
+.band{background:var(--band);color:#fff;padding:clamp(1.5rem,2.6vw,2.75rem) var(--edge)}
+.band h2{font-size:clamp(1.75rem,2.9vw,3.25rem);margin-bottom:1rem}
+.grid{display:grid;gap:1.25rem clamp(1rem,1.5vw,1.75rem);grid-template-columns:repeat(12,1fr);list-style:none}
 .game{display:flex;flex-direction:column;grid-column:span 3;position:relative;min-width:0}
-.lead .game:nth-child(1){grid-column:span 4;grid-row:span 2}
-.lead .game:nth-child(2),.lead .game:nth-child(3){grid-column:span 2}
-.three .game:nth-last-child(-n+3){grid-column:span 2}
+.third{grid-column:span 4}
+.lead{grid-column:span 6;grid-row:span 2}
 .game picture,.game img{display:block;width:100%}
-.game picture{flex:1;position:relative;overflow:hidden}
-.game picture::after{content:"";position:absolute;inset:0;margin:auto;width:clamp(3.5rem,18%,6rem);aspect-ratio:1;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2317123a' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/100%;opacity:0;transition:opacity .25s}
+.game picture{position:relative;overflow:hidden}
+.lead picture{flex:1}
+.game picture::after{content:"";position:absolute;inset:0;margin:auto;width:clamp(3rem,18%,5rem);aspect-ratio:1;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2317123a' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/100%;opacity:0;transition:opacity .25s}
 .game img{transition:transform .5s ease-out}
 .game img{height:100%;aspect-ratio:16/9;object-fit:cover;object-position:left;background:rgb(0 0 0/.25)}
-.game h3{font-size:1.25rem;line-height:1.2;font-weight:600;margin-top:.8rem}
-.lead .game:nth-child(1) h3{font-size:clamp(1.25rem,2.2vw,2rem)}
+.game h3{font-size:1.125rem;line-height:1.2;font-weight:600;margin-top:.55rem}
+.lead h3{font-size:1.375rem}
+.game p{font-size:.9375rem}
 .game h3 a{text-decoration:none}
 .game h3 a::after{content:"";position:absolute;inset:0}
 .game:hover h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
@@ -54,11 +55,13 @@ footer a{text-underline-offset:.2em}
   .game:hover:not(:has(p a:hover)) picture::after{opacity:1}
 }
 .game:has(h3 a:focus-visible) picture::after{opacity:1}
-@media (max-width:60rem){
-  .lead .game:nth-child(n){grid-column:span 3}
-  .lead .game:nth-child(1),.three .game:last-child{grid-column:1/-1;grid-row:auto}
+@media (min-width:64rem){
+  .band{display:grid;grid-template-columns:1fr 5fr;gap:clamp(1rem,1.5vw,1.75rem)}
 }
-@media (max-width:36rem){.grid .game.game.game{grid-column:1/-1}}
+@media (max-width:40rem){
+  .grid .game{grid-column:span 6;grid-row:auto}
+  .game:first-child:nth-last-child(odd){grid-column:1/-1}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .game img,.game picture::after{transition:none}
