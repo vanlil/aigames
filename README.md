@@ -1,6 +1,10 @@
 # AI Games
 
-A collection of browser games and 3D worlds made with AI.
+**▶ [vanlil.github.io/aigames](https://vanlil.github.io/aigames/)**
+
+[![The AI Games website: five-star AI games, hand-picked favourites](screenshot.jpg)](https://vanlil.github.io/aigames/)
+
+Hand-picked browser games and 3D worlds made with AI.
 
 ## Publish
 
