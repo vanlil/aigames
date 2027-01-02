@@ -40,6 +40,7 @@
     ]},
     {"id": "racing", "name": "Racing and riding", "games": [
       {"id": "grand-detour", "name": "Grand Detour", "genre": "Arcade racing", "author": "Netto Farah", "authorUrl": "https://x.com/nettofarah", "url": "https://grand-detour.vercel.app/", "alt": "Grand Detour, a red sports car in front of granite peaks and a Brazilian beach city"},
+      {"id": "toy-car", "name": "Toy Car", "genre": "Toy car driving", "author": "JAZII", "authorUrl": "https://x.com/notjazii", "url": "https://tests.jazii.dev/tests/grok-5-toy-car/", "alt": "Toy Car, the view over the bonnet of a tiny red toy car on a street with lanterns at sunset"},
       {"id": "strada-passo-sera", "name": "Strada Passo Sera", "genre": "Alpine driving", "author": "Leon Lin", "authorUrl": "https://x.com/LexnLin", "url": "https://strada-passo-sera.lexn8.chatgpt.site/", "alt": "Strada Passo Sera, a silver sports car on a wet mountain road beside an alpine lake"},
       {"id": "rain-stage-viii", "name": "Rain Stage VIII", "genre": "Motorcycle rally", "author": "Dhruv Saroha", "authorUrl": "https://x.com/dhruvvsaroha", "url": "https://rain.dhruvsaroha.space/", "alt": "Rain Stage VIII, the view from a rally motorcycle at the start line of a muddy forest stage"},
       {"id": "afterapex", "name": "AfterApex", "genre": "Formula racing", "url": "https://afterapex.io/", "alt": "AfterApex, a red and black formula car in a dark showroom"},
